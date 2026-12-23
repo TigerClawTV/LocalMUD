@@ -33,6 +33,16 @@ This is a personal game project developed by Alex, originally sparked by a desir
 
 ---
 
+## Contributors
+
+**Alex** — Creator, writer, and world designer.
+
+**thydungeonman** — Code contributor.
+
+Community contributions are welcome!
+
+---
+
 ## License
 
 LocalMUD is licensed under the [MIT License](https://opensource.org/licenses/MIT).
