@@ -5,7 +5,6 @@ import os
 import random
 
 from combat import player_attack, monster_attack, monster_free_attack
-from rooms import build_world
 from monsters import MONSTERS
 from items import ITEMS
 from world.loader import load_all_regions
