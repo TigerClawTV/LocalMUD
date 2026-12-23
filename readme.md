@@ -12,6 +12,9 @@ This is a personal game project developed by Alex, originally sparked by a desir
 - [Player] Added single-letter movement shortcuts: N, S, E, W. Suggested by thydungeonman.
 - [System] Introduced a dedicated development branch to separate ongoing development from stable releases.
 
+### Removed
+- [System] Removed obsolete `build_world()` function from `rooms.py`. The game already uses the regional loader, making the duplicate room definitions unnecessary. No gameplay changes.
+
 ### Notes for future
 - When returning to the starting room after leaving, the player is again given 1 XP. Fix this when the starting location system is redesigned.
 

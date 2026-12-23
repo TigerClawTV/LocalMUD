@@ -1,0 +1,68 @@
+{
+  "region_id": "old_house",
+  "name": "The Old House",
+
+  "rooms": {
+    "foyer": {
+      "name": "Foyer",
+      "short_desc": "You are standing in a small foyer.",
+      "long_desc": "You are standing in a small foyer. The wallpaper is peeling, and a hallway leads north.",
+      "exits": {
+        "north": "hallway"
+      },
+      "items": [
+        "rusty_key_01"
+      ],
+      "monsters": [],
+      "locked_exits": {},
+      "coords": [0, 0, 0, "house"]
+    },
+
+    "hallway": {
+      "name": "Hallway",
+      "short_desc": "A narrow hallway stretches east and west.",
+      "long_desc": "A narrow hallway stretches east and west. The floorboards creak underfoot, and the foyer lies to the south.",
+      "exits": {
+        "south": "foyer",
+        "west": "kitchen",
+        "east": null
+      },
+      "items": [],
+      "monsters": [
+        "goblin_01"
+      ],
+      "locked_exits": {
+        "east": "unlock_study_door"
+      },
+      "coords": [1, 0, 0, "house"]
+    },
+
+    "study": {
+      "name": "Study",
+      "short_desc": "A quiet study lined with books.",
+      "long_desc": "A quiet study lined with dusty bookshelves. A single oil lamp flickers on a desk. The hallway is to the west.",
+      "exits": {
+        "west": "hallway"
+      },
+      "items": [
+        "torch_01"
+      ],
+      "monsters": [],
+      "locked_exits": {},
+      "coords": [2, 0, 0, "house"]
+    },
+
+    "kitchen": {
+      "name": "Kitchen",
+      "short_desc": "A cozy kitchen that smells faintly of coffee.",
+      "long_desc": "A cozy kitchen with a warm, lingering smell of coffee. Pots and pans hang from a rack overhead. The hallway is to the east.",
+      "exits": {
+        "east": "hallway"
+      },
+      "items": [],
+      "monsters": [],
+      "locked_exits": {},
+      "coords": [1, -1, 0, "house"]
+    }
+  }
+}

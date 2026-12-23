@@ -1,16 +1,15 @@
 # world/loader.py
 
-from world.region_house import load_house
-# from world.region_forest import load_forest
-# from world.region_city import load_city
-# from world.region_dungeon import load_dungeon
-# Add more regions here as you create them
+import json
+from pathlib import Path
+
+from rooms import Room
 
 
 def load_all_regions():
     """
-    Loads every region module and merges their room dictionaries
-    into a single world dictionary.
+    Loads all region JSON files and converts their room
+    definitions into Room objects.
 
     Returns:
         dict: { room_id: Room }
@@ -18,24 +17,45 @@ def load_all_regions():
 
     world = {}
 
-    # List of region loader functions
-    region_loaders = [
-        load_house,
-        # load_forest,
-        # load_city,
-        # load_dungeon,
-    ]
+    regions_path = Path(__file__).parent / "regions"
 
-    for loader in region_loaders:
-        region_rooms = loader()
+    # Find every region folder
+    for region_folder in regions_path.iterdir():
 
-        # Collision detection: duplicate room IDs across regions
-        for rid in region_rooms:
-            if rid in world:
+        if not region_folder.is_dir():
+            continue
+
+        rooms_file = region_folder / "rooms.json"
+
+        if not rooms_file.exists():
+            continue
+
+        # Read region data
+        with open(rooms_file, "r", encoding="utf-8") as file:
+            region_data = json.load(file)
+
+        # Build Room objects
+        region_rooms = region_data.get("rooms", {})
+
+        for room_id, data in region_rooms.items():
+
+            if room_id in world:
                 raise ValueError(
-                    f"Duplicate room ID detected: '{rid}' appears in multiple regions."
+                    f"Duplicate room ID detected: '{room_id}'"
                 )
 
-        world.update(region_rooms)
+            room = Room(
+                id=room_id,
+                name=data["name"],
+                short_desc=data["short_desc"],
+                long_desc=data["long_desc"],
+                exits=data.get("exits", {}),
+                items=data.get("items", []),
+                locked_exits=data.get("locked_exits", {}),
+                monsters=data.get("monsters", []),
+                coords=data.get("coords")
+            )
+
+            world[room_id] = room
 
     return world
