@@ -409,6 +409,7 @@ try:
             "Available commands:\n"
             "  look / l\n"
             "  go <direction>\n"
+            "  n / s / e / w (quick movement)\n"
             "  examine <item/monster>\n"
             "  take <item>\n"
             "  drop <item>\n"
@@ -477,7 +478,22 @@ try:
         if verb in COMMANDS:
             return COMMANDS[verb](gs, arg)
 
+        # Quick movement shortcuts
+        if arg == "":
+            directions = {
+                "n": "north",
+                "s": "south",
+                "e": "east",
+                "w": "west",
+            }
+
+            if verb in directions:
+                return cmd_go(gs, directions[verb])
+
         return f"Unknown command: '{verb}'. Type 'help' for a list of commands."
+        
+        
+    
 
     # ---------------------------------------------------------
     # Main Game Loop
